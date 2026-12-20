@@ -120,6 +120,11 @@ The platform is Vercel. The frontend and both service URLs are configured throug
 
 The MongoDB database names are `projects` and `comments`. Values and secrets are not recorded here.
 
+Deployed public health endpoints:
+
+- Projects: <https://service-hub-cs425-one.vercel.app/api/projects/public/health>
+- Comments: <https://service-hub-cs425-one.vercel.app/api/comments/public/health>
+
 ## 10. Run and test locally
 
 1. Configure the required environment variables in the repository root `.env`.
@@ -133,4 +138,26 @@ The MongoDB database names are `projects` and `comments`. Values and secrets are
    - `npm run build -w @service-hub/web`
    - `npm test -w @service-hub/web`
 
-Screenshots should be placed in `docs/screenshots/houssenii/`: all four pages, real-time behavior in two browser windows, and a successful notification integration.
+## 11. Deployment screenshots
+
+These captures show the current deployed UI. The public health endpoints respond successfully, but the project board and statistics pages show unavailable states, and the live comments page requires login. The SSE delivery in two authenticated browser sessions and owner-only notification behavior could not be verified from this deployment. The task board capture shows existing comment notifications only; it does not establish the project owner or notification recipient.
+
+![Projects and comments overview](screenshots/houssenii/projects-overview.png)
+
+*The static projects and comments overview page.*
+
+![Live project comments requires login](screenshots/houssenii/projects-live-logged-out.png)
+
+*The live comments page is gated by login; no SSE event was demonstrated.*
+
+![Project board service unavailable](screenshots/houssenii/projects-board-unavailable.png)
+
+*The project board renders, but reports that the projects service is unavailable.*
+
+![Project statistics unavailable](screenshots/houssenii/projects-stats-unavailable.png)
+
+*The statistics page renders unavailable values, despite the public health endpoints responding.*
+
+![Current task board comment notifications](screenshots/houssenii/tasks-board-notifications-current.png)
+
+*The task board currently lists comment notifications; owner-specific delivery was not verified.*
